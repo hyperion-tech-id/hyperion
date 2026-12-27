@@ -276,3 +276,12 @@ body {
     opacity: 1 !important;
   }
 }
+
+/* Prevent mobile/tablet browser auto-zoom on form focus (<16px triggers stuck zoom in iOS Safari) */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
