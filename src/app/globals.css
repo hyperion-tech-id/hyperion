@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-serif: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
+  --font-cinzel: var(--font-cinzel), "Cinzel", Georgia, serif;
+  --font-cormorant: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-headline: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
+}
+
+:root {
+  --marble-white: #f6f8fc;
+  --goldman-navy: #091834;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Match 80%-zoom spacious density on desktop dashboards at 90% browser zoom */
+@media (min-width: 1024px) {
+  html[data-density="compact"] {
+    font-size: 14.25px;
+  }
+}
+
+body {
+  background-color: var(--marble-white);
+  color: var(--goldman-navy);
+  font-family: var(--font-inter), "Inter", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Classical lining numerals everywhere — zero dotted monospace coding zeros */
+.font-spec {
+  font-family: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.font-headline {
+  font-family: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), "Cinzel", Georgia, serif;
+}
+
+/* Luminous Deep Navy Aegean Horizon Fallback (visible before WebGL initializes) */
+.abyssal-hero {
+  background:
+    radial-gradient(
+      ellipse 80% 42% at 50% 42%,
+      rgba(92, 152, 224, 0.38) 0%,
+      rgba(28, 78, 150, 0.2) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      #071a3c 0%,
+      #0c295a 26%,
+      #1a4b8e 41%,
+      #2c69b2 47%,
+      #16478a 55%,
+      #0b2e66 74%,
+      #061a3e 100%
+    );
+}
+
+/* Floating 3D Monogram */
+@keyframes floatMonogram3D {
+  0%,
+  100% {
+    transform: perspective(900px) translateY(0px) rotateX(4deg) rotateY(-5deg);
+  }
+  50% {
+    transform: perspective(900px) translateY(-10px) rotateX(-3deg) rotateY(6deg);
+  }
+}
+
+.monogram-3d-float {
+  animation: floatMonogram3D 8s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Footer 3D Orbiting H Monolith */
+@keyframes orbitMonolith3D {
+  0% {
+    transform: perspective(800px) rotateY(0deg) rotateX(8deg);
+  }
+  50% {
+    transform: perspective(800px) rotateY(180deg) rotateX(-8deg);
+  }
+  100% {
+    transform: perspective(800px) rotateY(360deg) rotateX(8deg);
+  }
+}
+
+.monolith-orbit {
+  animation: orbitMonolith3D 22s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* 3D Tilt Cards */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.tilt-card-inner {
+  transform: translateZ(24px);
+}
+
+/* Seamless right-to-left marquee for mobile integration cards */
+@keyframes marqueeRtl {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRtl 24s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track,
+.marquee-wrap:active .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Chatbot AI 3D Entrance & Ambient Float */
+@keyframes chatHero3DIn {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) translateY(22px) rotateX(16deg) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) translateY(0px) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes chatOrbFloat {
+  0%,
+  100% {
+    transform: perspective(800px) translateY(0px) rotateY(-4deg);
+  }
+  50% {
+    transform: perspective(800px) translateY(-6px) rotateY(4deg);
+  }
+}
+
+.chat-3d-enter {
+  animation: chatHero3DIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-style: preserve-3d;
+}
+
+.chat-orb-float {
+  animation: chatOrbFloat 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+/* Animated Moving Starry Royal Navy Gradient for Chatbot AI */
+@keyframes chatCosmosShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.chat-cosmos-bg {
+  background:
+    radial-gradient(
+      ellipse 68% 54% at 18% 24%,
+      rgba(163, 202, 249, 0.18) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 62% 48% at 84% 76%,
+      rgba(14, 58, 130, 0.06) 0%,
+      transparent 68%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f8fbff 50%,
+      #ffffff 100%
+    );
+  background-size: 200% 200%;
+  animation: chatCosmosShift 14s ease-in-out infinite;
+}
+
+@keyframes chatCosmosExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.045);
+    filter: blur(6px);
+  }
+}
+
+.chat-cosmos-exit {
+  animation: chatCosmosExit 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes chatMsgIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+.chat-msg-in {
+  animation: chatMsgIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll-Reveal Section Entrance */
+.scroll-reveal {
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+}
+
+.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monogram-3d-float,
+  .monolith-orbit,
+  .marquee-track,
+  .chat-3d-enter,
+  .chat-orb-float,
+  .chat-cosmos-bg,
+  .chat-cosmos-exit,
+  .chat-msg-in {
+    animation: none !important;
+  }
+  .tilt-card,
+  .scroll-reveal {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
