@@ -136,7 +136,7 @@ export function PembayaranClient() {
 
   const kind = params.get("kind") === "topup" ? "topup" : "plan";
   const requestedPlanName = params.get("plan") ?? "Growth";
-  const cycleParam = params.get("cycle") === "Bulanan" ? "Bulanan" : "Tahunan";
+  const cycleParam = params.get("cycle") === "Tahunan" ? "Tahunan" : "Bulanan";
   const topupAmountParam = Number(params.get("amount") ?? 50000);
   const topupAmount =
     Number.isFinite(topupAmountParam) && topupAmountParam > 0

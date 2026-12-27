@@ -25,7 +25,7 @@ export function BillingPanel({
   invoices = [],
 }: BillingPanelProps) {
   const router = useRouter();
-  const [isYearly, setIsYearly] = useState(true);
+  const [isYearly, setIsYearly] = useState(false);
 
   const handleChoosePlan = (plan: BillingPlan) => {
     const cycle = isYearly ? "Tahunan" : "Bulanan";

@@ -83,7 +83,7 @@ const PRICING_PLANS = [
 ] as const;
 
 export function PricingSection() {
-  const [isYearly, setIsYearly] = useState(true);
+  const [isYearly, setIsYearly] = useState(false);
 
   return (
     <section
